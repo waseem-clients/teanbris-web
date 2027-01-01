@@ -1,5 +1,7 @@
+"use client";
+
 import { landingCapabilities } from "@/content/landing";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 
 const capabilities = landingCapabilities;
 
@@ -17,11 +19,109 @@ function CapabilityIcon({ kind }: { kind: CapabilityIcon }) {
 }
 
 export function CapabilityHighlights() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const grid = gridRef.current;
+    if (!section || !grid) return;
+
+    const desktop = window.matchMedia("(min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let pinTop = 0;
+    let pinned = false;
+    const cards = Array.from(grid.children) as HTMLLIElement[];
+    let offsets: number[] = [];
+    const reset = () => {
+      section.style.cssText = "";
+      grid.style.cssText = "";
+      for (const card of cards) {
+        card.style.removeProperty("transform");
+        card.style.removeProperty("z-index");
+        card.style.removeProperty("opacity");
+        for (const child of Array.from(card.children)) (child as HTMLElement).style.removeProperty("opacity");
+      }
+    };
+
+    function render() {
+      frame = 0;
+      if (!section || !grid || !pinned) return;
+      const bounds = section.getBoundingClientRect();
+      const travel = Math.max(1, bounds.height - grid.offsetHeight);
+      // Start opening on entry. Pin at the center for the rest of the reveal.
+      const entry = Math.max(0, window.innerHeight - pinTop - 100);
+      const distance = pinTop + entry - bounds.top;
+      const t = Math.min(1, Math.max(0, distance / (entry + travel * 0.8)));
+      const open = 1 - (1 - t) ** 2;
+      // The two outer cards travel three grid steps apart. Fit the inner
+      // pair only into the space already cleared between them.
+      const inner = Math.max(0, (3 * open - 1) / 2);
+      cards.forEach((card, index) => {
+        const middle = index === 1 || index === 2;
+        const scale = middle ? inner : 1;
+        const x = offsets[index] * (1 - (middle ? inner : open));
+        card.style.transform = `translate3d(${x}px,0,0) scale(${scale})`;
+        if (middle) card.style.opacity = String(Math.min(1, inner * 3));
+        if (index === 3) {
+          const reveal = String(Math.min(1, Math.max(0, (open - .29) * 15)));
+          for (const child of Array.from(card.children)) (child as HTMLElement).style.opacity = reveal;
+        }
+      });
+    }
+
+    function onScroll() {
+      if (pinned && !frame) frame = requestAnimationFrame(render);
+    }
+
+    const measure = () => {
+      const height = grid.offsetHeight;
+      const available = window.innerHeight - 80;
+      if (!desktop.matches || available < height) {
+        pinned = false;
+        reset();
+        return;
+      }
+      pinTop = Math.round(74 + (available - height) / 2);
+      section.style.marginTop = "48px";
+      section.style.paddingBlock = "0";
+      section.style.height = height + Math.min(560, Math.max(300, window.innerHeight * .46)) + "px";
+      grid.style.position = "sticky";
+      grid.style.top = pinTop + "px";
+      grid.style.isolation = "isolate";
+      const step = (grid.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap)) / cards.length;
+      offsets = cards.map((card, index) => {
+        card.style.zIndex = String([3, 1, 0, 2][index]);
+        return ((cards.length - 1) / 2 - index) * step;
+      });
+      pinned = true;
+      render();
+    };
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(grid);
+    observer.observe(section);
+    measure();
+    desktop.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+      reset();
+    };
+  }, []);
+
   return (
-    <section className="capability-highlights" aria-label="Our data capabilities">
-      <ul className="capability-grid">
+    <section ref={sectionRef} className="capability-highlights" aria-label="Our data capabilities">
+      <ul ref={gridRef} className="capability-grid">
         {capabilities.map(capability => (
-          <li className="capability-card" key={capability.title} style={{ "--capability-color": capability.color } as CSSProperties}>
+          <li className="capability-card" key={capability.title} style={{
+            "--capability-color": capability.color,
+          } as CSSProperties}>
             <div className="capability-icon"><CapabilityIcon kind={capability.icon}/></div>
             <h2><span>{capability.title}</span>{capability.description}</h2>
           </li>

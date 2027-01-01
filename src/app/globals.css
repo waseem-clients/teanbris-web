@@ -12,7 +12,6 @@ button,a,summary { -webkit-tap-highlight-color:transparent; }
 a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline-offset:5px; }
 .skip-link { position:fixed; top:8px; left:8px; transform:translateY(-150%); z-index:100; padding:12px 20px; background:white; border:1px solid var(--purple); border-radius:8px; }
 .skip-link:focus { transform:translateY(0); }
-.site-header { position:relative; z-index:20; background:#fff; }
 .announcement { min-height:38px; padding:9px 20px; text-align:center; font-size:14px; line-height:20px; font-weight:500; background:#120f19; color:#fff; }
 .announcement a { color:#db70b0; margin-left:4px; }
 .nav-wrap { height:68px; max-width:1320px; padding:0 20px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:34px; }
@@ -51,15 +50,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
   .brand { font-size:14px; }
   .brand-studio { font-size:8px; }
   .brand-symbol { font-size:26px; }
-  .desktop-nav { display:none; }
-  .nav-actions { margin-left:auto; }
   .nav-actions .button { font-size:12px; padding:7px 11px; }
-  .mobile-nav { display:block; }
-  .mobile-nav summary { cursor:pointer; list-style:none; display:flex; flex-direction:column; gap:5px; padding:8px 0 8px 6px; }
-  .mobile-nav summary::-webkit-details-marker { display:none; }
-  .mobile-nav summary span { width:20px; height:1.5px; background:#120f19; }
-  .mobile-nav nav { position:absolute; top:100%; left:0; right:0; display:flex; flex-direction:column; gap:0; padding:12px 24px 20px; background:#fff; box-shadow:0 12px 20px #120f1910; border-top:1px solid #eee; }
-  .mobile-nav nav a { padding:12px 0; font-size:15px; }
   .hero { padding:64px 20px 60px; min-height:720px; }
   .hero-gradient { top:0; height:993px; background-image:url('/hero/hero-background-gradient-mobile.png'); background-size:100% 993px; }
   .hero-dots { width:376px; height:384px; background-image:url('/hero/hero-background-dots-mobile.png'); background-size:376px 384px; }
@@ -227,7 +218,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
 @font-face { font-family: AdvantagesTasa; src: url('/advantages/tasa-600.ttf') format('truetype'); font-weight: 600 800; font-display: swap; }
 .key-advantages { --advantages-drop: 0; --advantages-scale: 0; --advantages-reveal: 0; --advantages-progress: 0; --advantages-intro: 1; --advantages-spread: 0; position: relative; background: #0c0c0b; color: #f1f1f1; font-family: AdvantagesGeist,Arial,sans-serif; }
 .advantages-frame { position: relative; max-width: 1420px; height: 1900px; margin: auto; border-left: 1px solid #ffffff16; border-right: 1px solid #ffffff16; }
-.advantages-stage { position: sticky; top: 0; height: 900px; overflow: clip; isolation: isolate; }
+.advantages-stage { position: sticky; top: 0; overflow: clip; isolation: isolate; }
 .advantages-intro { position: absolute; left: 30px; top: 120px; width: 28%; opacity: var(--advantages-intro); transform: translateY(calc(var(--advantages-progress) * -90px)); }
 .advantages-intro h2 { font-family: AdvantagesTasa,Arial,sans-serif; font-size: clamp(27px,2.65vw,40px); font-weight: 600; line-height: 1.24; letter-spacing: -1.3px; text-transform: uppercase; margin: 0; }
 .advantages-intro > p { font-size: 18px; line-height: 25px; max-width: 360px; color: #a3a3a3; margin: 32px 0 0; }
@@ -265,7 +256,11 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
 .advantages-mini-brand { margin-bottom: auto; font-size: 21px; font-weight: 500; }
 .advantages-card-overlay strong { display: block; font-family: AdvantagesTasa,Arial,sans-serif; font-size: 39px; font-weight: 600; line-height: 1.15; letter-spacing: -1px; margin-bottom: 8px; }
 .advantages-card-overlay > span:last-child { font-size: 17px; line-height: 24px; color: #aaa; }
-.advantages-closing { position: absolute; top: 790px; width: 100%; text-align: center; opacity: var(--advantages-spread); }
+.advantages-closing { position: relative; width: 100%; text-align: center; opacity: var(--advantages-spread); }
+/* Leave the animated cards in place and let the closing copy size the stage. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .advantages-stage { padding-block: 790px 56px; }
+}
 .advantages-closing > p { margin: 0; font-size: 21px; line-height: 28px; }
 .advantages-closing > span { display: block; font-size: 10px; letter-spacing: 1px; color: #999; margin-top: 12px; }
 .advantages-closing > a { display: inline-flex; gap: 16px; margin-top: 20px; padding-bottom: 6px; border-bottom: 1px solid #888; font-size: 14px; }
@@ -290,7 +285,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
   .advantages-card-overlay strong { font-size: 25px; }
   .advantages-card-overlay > span:last-child { font-size: 12px; line-height: 17px; }
   .advantages-mini-brand { font-size: 14px; }
-  .advantages-closing { top: 1230px; left: 0; padding: 0 20px; opacity: 1; }
+  .advantages-closing { position: absolute; top: 1230px; left: 0; padding: 0 20px; opacity: 1; }
   .advantages-closing > p { font-size: 18px; line-height: 25px; }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -299,7 +294,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
   .advantages-intro,.advantages-list { opacity: 1; transform: none; }
   .advantages-contact-card { transform: translateX(-50%) scale(.8); }
   .advantages-fan { display: none; }
-  .advantages-closing { top: 800px; }
+  .advantages-closing { position: absolute; top: 800px; }
   .advantages-call-text > span,.advantages-call-arrow > span { transition: none; }
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce) { .advantages-frame { height: auto; } .advantages-stage { height: auto; min-height: 1550px; } .advantages-contact-card { transform: translateX(-50%); } .advantages-closing { top: 1230px; } }
@@ -309,7 +304,7 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--purple); outline
 
 
 .our-expertise { position: relative; background: #f5f5f5; color: #0c0c0b; font-family: AdvantagesGeist,Arial,sans-serif; overflow: clip; }
-.expertise-frame { position: relative; max-width: 1420px; margin: auto; border-left: 1px solid #d6d6d6; border-right: 1px solid #d6d6d6; padding: 140px 0 130px; isolation: isolate; }
+.expertise-frame { position: relative; max-width: 1420px; margin: auto; border-left: 1px solid #d6d6d6; border-right: 1px solid #d6d6d6; padding: 80px 0 130px; isolation: isolate; }
 .expertise-heading-wrap { margin-bottom: 64px; }
 .expertise-rule { position: relative; width: calc(100% + 100px); margin-left: -50px; display: flex; align-items: center; justify-content: center; height: 24px; }
 .expertise-rule::before { content: ''; position: absolute; width: 100%; height: 1px; background: #ccc; }
@@ -574,10 +569,104 @@ body { background:var(--background); color:var(--foreground); }
  .teanbris-brand img { width:38px; height:38px; }
  .teanbris-brand > span { font-size:15px; }
  .teanbris-brand > span > span { font-size:8px; }
- .mobile-nav summary span { background:#fff; }
- .mobile-nav nav { background:#0a0a0a; color:#fff; border-color:var(--brand-line); }
  .hero-gradient { height:100%; background-size:auto; }
 }
 .advantages-mini-brand { display:flex; align-items:center; gap:6px; font-size:17px; }
 .advantages-mini-brand img { position:static; width:28px; height:28px; object-fit:contain; filter:none; }
 .expertise-light-streak { filter:grayscale(1); }
+
+/* Keep the header slot stable while the bar contracts inside it. */
+html { scroll-padding-top: 82px; }
+.site-header {
+  position: sticky;
+  top: 0;
+  height: 69px;
+  z-index: 80;
+  pointer-events: none;
+  transition: background-color .3s, border-color .3s;
+}
+.site-header .nav-wrap {
+  position: relative;
+  pointer-events: auto;
+  width: 100%;
+  border: 1px solid transparent;
+  transition: width .36s ease, max-width .36s ease, height .36s ease,
+    transform .36s ease, border-radius .36s ease, background-color .3s, box-shadow .3s;
+}
+.site-header .teanbris-brand img { transition: width .32s, height .32s; }
+.site-header.is-compact { background: transparent; border-color: transparent; }
+.is-compact .nav-wrap {
+  width: calc(100% - 32px);
+  max-width: 1240px;
+  height: 56px;
+  transform: translateY(10px);
+  padding: 0 10px 0 16px;
+  gap: 20px;
+  background: rgba(9,11,16,.88);
+  backdrop-filter: blur(18px) saturate(1.2);
+  border-color: #ffffff24;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px #00000073;
+}
+.is-compact .teanbris-brand img { width: 36px; height: 36px; }
+.is-compact .teanbris-brand > span { font-size: 16px; }
+.is-compact .teanbris-brand > span > span {
+  display: inline;
+  margin-left: .25em;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.is-compact .desktop-nav {
+  margin: 0 0 0 auto;
+  gap: clamp(16px, 2vw, 30px);
+  font-size: .83rem;
+  color: #c1c6cf;
+  font-weight: 500;
+}
+.is-compact .desktop-nav a { padding: 14px 0; }
+.is-compact .desktop-nav a:hover { color: white; }
+.is-compact .button-primary { border-radius: 9px; padding-inline: 15px; }
+.is-compact .button-primary:hover { background: #abc8f4; }
+.site-header a:focus-visible, .site-header summary:focus-visible { outline-color: #abc8f4; }
+@keyframes nav-arrive {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .desktop-nav a { animation: nav-arrive .28s ease-out both; }
+}
+@media (max-width: 960px) {
+  .site-header .desktop-nav { display: none; }
+  .site-header .nav-actions { margin-left: auto; }
+  .site-header .nav-wrap { gap: 14px; padding-inline: 14px; }
+  .site-header .mobile-nav { display: block; }
+  .mobile-nav summary { cursor: pointer; display: grid; align-content: center; gap: 5px; height: 44px; list-style: none; padding: 0 4px; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav summary span { width: 20px; height: 1.5px; background: white; }
+  .mobile-nav nav {
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto;
+    display: grid;
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    padding: 10px 20px;
+    background: #0a0c11;
+    border: 1px solid #ffffff24;
+    border-radius: 14px;
+    box-shadow: 0 16px 42px #0007;
+  }
+  .mobile-nav nav a { padding: 12px 0; font-size: 15px; }
+}
+@media (max-width: 460px) {
+  .is-compact .teanbris-brand > span > span { display: block; margin: 1px 0 0; font-size: 9px; letter-spacing: 1.4px; text-transform: uppercase; }
+  .site-header .nav-wrap { gap: 8px; padding-inline: 10px; }
+  .is-compact .nav-wrap { width: calc(100% - 16px); }
+  .is-compact .button-primary { padding-inline: 10px; }
+}
+@media (max-width: 339px) {
+  .site-header .teanbris-brand > span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header .nav-wrap, .site-header .teanbris-brand img { transition: none; }
+}

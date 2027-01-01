@@ -1,0 +1,59 @@
+.site-footer {
+  max-width: 1420px;
+  margin: auto;
+  padding-inline: clamp(32px, 5vw, 86px);
+  color: var(--brand-muted);
+  background: var(--brand-surface);
+  border-inline: 1px solid var(--brand-line);
+  font: 400 15px/1.5 AdvantagesGeist, Arial, sans-serif;
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 32px;
+  padding: 64px 0 52px;
+}
+.footer-main nav, .footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.site-footer .teanbris-brand { color: var(--foreground); font-family: Satoshi, Arial, sans-serif; }
+.footer-contact p { margin: 12px 0 10px; }
+.site-footer a { padding-block: 6px; }
+.site-footer a:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 4px; }
+.footer-contact > a:first-child { padding: 0; }
+.footer-main h2 {
+  margin: 8px 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--foreground);
+}
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  border-top: 1px solid var(--brand-line);
+  padding-block: 22px;
+  font-size: 14px;
+}
+.footer-bottom small { font-size: inherit; margin-right: auto; }
+.site-footer .footer-top, .site-footer .footer-social { color: var(--foreground); display: inline-flex; align-items: center; gap: 8px; }
+.footer-top span, .footer-social span { font-size: 18px; color: var(--purple); }
+@media (max-width: 900px) {
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 26px; }
+  .footer-bottom { gap: 18px; }
+}
+@media (max-width: 767px) {
+  .site-footer { margin: 0 20px; padding-inline: 14px; font-size: 14px; }
+  .footer-main { padding: 36px 0 28px; column-gap: 10px; }
+  .footer-contact { grid-column: 1/-1; }
+  .footer-main nav:last-child { grid-column: 1/-1; flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
+  .footer-main nav:last-child h2 { width: 100%; }
+  .footer-main h2 { margin: 0 0 6px; font-size: 12px; }
+  .footer-bottom { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: 12px; gap: 4px; }
+  .footer-bottom small { grid-column: 1/-1; }
+  .footer-top { grid-column: 1/-1; }
+}

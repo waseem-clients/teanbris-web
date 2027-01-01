@@ -7,7 +7,7 @@ export const company = {
   location: "Delhi, India",
   coverage: "Serving clients globally",
   website: "https://teanbrisstudio.in",
-  linkedin: "https://www.linkedin.com/in/arfat-ansari-1536753a4/",
+  linkedin: "https://www.linkedin.com/in/arfat-ansari-1851a0331/",
   modalities: ["Voice", "Image", "Video", "Text", "Multimodal"],
   contactPromises: ["Initial response within 24 hours", "SOP-driven execution and QA checkpoints", "Flexible NDA and scoped pilot onboarding"],
 } as const;

@@ -15,10 +15,10 @@ export const landingCapabilities = [
 ] as const;
 
 export const landingExpertise = [
-  { title: "Collection & Categorization", image: "collection.jpg", description: "Targeted collection plans and taxonomy-based organization aligned to your data coverage and learning goals.", includes: ["Collection planning", "Taxonomy-based organization", "Coverage requirements", "Controlled assignments"] },
-  { title: "Annotation & Labeling", image: "annotation.jpg", description: "Schema-led labeling for image, video and text assets, supported by reviewer calibration and audit tracking.", includes: ["Image & video labeling", "Text annotation", "Reviewer calibration", "Audit tracking"] },
-  { title: "Processing & Training Data", image: "preparation.jpg", description: "Data processing, normalization, cleaning and balancing with structured output formats and model-ready packaging.", includes: ["Multimodal processing", "Cleaning & balancing", "Output formatting", "Handoff documentation"] },
-  { title: "QA & Task Management", image: "quality.jpg", description: "Layered QA checkpoints, defect control and managed throughput aligned to enterprise timelines and SLAs.", includes: ["Multi-layer validation", "Defect monitoring", "Acceptance gates", "Throughput reporting"] },
+  { title: "Collection & Categorization", image: "collection.webp", description: "Targeted collection plans and taxonomy-based organization aligned to your data coverage and learning goals.", includes: ["Collection planning", "Taxonomy-based organization", "Coverage requirements", "Controlled assignments"] },
+  { title: "Annotation & Labeling", image: "annotation.webp", description: "Schema-led labeling for image, video and text assets, supported by reviewer calibration and audit tracking.", includes: ["Image & video labeling", "Text annotation", "Reviewer calibration", "Audit tracking"] },
+  { title: "Processing & Training Data", image: "preparation.webp", description: "Data processing, normalization, cleaning and balancing with structured output formats and model-ready packaging.", includes: ["Multimodal processing", "Cleaning & balancing", "Output formatting", "Handoff documentation"] },
+  { title: "QA & Task Management", image: "quality.webp", description: "Layered QA checkpoints, defect control and managed throughput aligned to enterprise timelines and SLAs.", includes: ["Multi-layer validation", "Defect monitoring", "Acceptance gates", "Throughput reporting"] },
 ] as const;
 
 export const landingUseCases = [

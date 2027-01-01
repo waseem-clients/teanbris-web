@@ -1,0 +1,65 @@
+.faq-section {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(36px, 5vw, 96px);
+  max-width: 1420px;
+  margin: auto;
+  padding: clamp(64px, 6vw, 98px) clamp(32px, 5vw, 86px);
+  color: var(--foreground);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-line);
+  font-family: AdvantagesGeist, Arial, sans-serif;
+}
+.faq-intro h2 {
+  font: 600 clamp(30px, 3.3vw, 48px)/1.08 AdvantagesTasa, Arial, sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.faq-section a { color: var(--purple); text-decoration: underline; text-underline-offset: 4px; }
+.faq-intro a { display: inline-flex; gap: 10px; margin-top: 26px; font-size: 15px; align-items: center; text-decoration: none; border-bottom: 1px solid; padding-bottom: 4px; }
+.faq-intro a span { font-size: 20px; line-height: 1; }
+.faq-list { border-top: 1px solid var(--brand-line); }
+.faq-list details { border-bottom: 1px solid var(--brand-line); }
+.faq-list summary {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 0;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.38;
+  letter-spacing: -.02em;
+  font-weight: 500;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { display: grid; place-items: center; flex: 0 0 18px; }
+.faq-list summary span::before, .faq-list summary span::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+}
+.faq-list summary span::after { transform: rotate(90deg); }
+.faq-list details[open] summary span::after { transform: rotate(0); }
+.faq-list details[open] summary, .faq-list summary:hover { color: var(--purple); }
+.faq-list p { color: var(--brand-muted); line-height: 1.65; font-size: 16px; margin: 4px 34px 24px 0; max-width: 64ch; }
+.faq-list summary:focus-visible { outline-offset: -2px; }
+.faq-section :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .faq-list summary span::after { transition: transform .22s ease; }
+  .faq-list details[open] p { animation: faq-in .22s ease-out; }
+}
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media(max-width: 960px) {
+  .faq-section { grid-template-columns: 1fr; gap: 32px; }
+  .faq-intro a { margin-top: 16px; }
+}
+@media(max-width: 767px) {
+  .faq-section { margin: 0 20px; padding: 42px 14px; }
+  .faq-intro h2 { font-size: clamp(25px, 8vw, 32px); }
+  .faq-list summary { padding: 18px 0; }
+  .faq-list p { margin-right: 8px; font-size: 15px; }
+}

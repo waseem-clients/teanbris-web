@@ -1,0 +1,124 @@
+:root { color-scheme: dark; }
+.theme-switch {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: inherit;
+  border: 1px solid var(--brand-line);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-switch:hover { background: var(--brand-line); }
+.theme-switch:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.theme-switch svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-switch .to-dark, html[data-theme="light"] .to-light { display: none; }
+html[data-theme="light"] .to-dark { display: block; }
+.skip-link { color: #10203a; }
+@media(max-width: 1080px) {
+  .site-header .desktop-nav { gap: 15px; }
+  .site-header .nav-actions { gap: 9px; }
+  .is-compact .desktop-nav { font-size: 12px; }
+}
+@media(max-width: 400px) {
+  .site-header .nav-actions { gap: 5px; }
+  .site-header .teanbris-brand { gap: 4px; }
+  .site-header .nav-wrap { gap: 5px; }
+  .site-header .nav-actions .button { padding-inline: 8px; }
+}
+@media(max-width: 359px) {
+  .site-header .teanbris-brand > span { display:none; }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: #111d32;
+  --purple: #2456aa;
+  --brand-surface: #f4f7fc;
+  --brand-card: #fff;
+  --brand-muted: #475770;
+  --brand-line: #152f571f;
+}
+html[data-theme="light"] ::selection { color: #10203a; background: #c5ddff; }
+
+/* Header and navigation */
+[data-theme="light"] :is(.site-header, .mobile-nav nav) {
+  background: white;
+  color: var(--foreground);
+  border-color: var(--brand-line);
+}
+[data-theme="light"] .announcement { background: #edf3fc; color: #263958; border-color: var(--brand-line); }
+[data-theme="light"] :is(.announcement a, .desktop-nav a:hover, .ai-word) { color: var(--purple); }
+[data-theme="light"] .site-header .teanbris-brand { color: inherit; }
+[data-theme="light"] .mobile-nav summary span { background: currentColor; }
+[data-theme="light"] .site-header.is-compact { background: transparent; border-color: transparent; }
+[data-theme="light"] .is-compact .nav-wrap {
+  background: #ffffffed;
+  border-color: var(--brand-line);
+  box-shadow: 0 8px 30px #18335c1c;
+}
+[data-theme="light"] .is-compact .desktop-nav { color: #35455d; }
+[data-theme="light"] .mobile-nav nav { box-shadow: 0 12px 28px #18335c19; }
+[data-theme="light"] :is(.button-primary, .expertise-split-dark, .usecase-project-link) { background: #142642; color: white; }
+[data-theme="light"] :is(.button-primary:hover, .usecase-project-link:hover) { background: var(--purple); color: white; }
+[data-theme="light"] .button-outline:hover { background: var(--brand-surface); }
+[data-theme="light"] :focus-visible { outline-color: var(--purple); }
+
+/* Hero, capability cards and animated network */
+[data-theme="light"] :is(.hero,.capability-highlights,.key-advantages,.data-usecases,.project-showcase) {
+  background: var(--background);
+  color: var(--foreground);
+}
+[data-theme="light"] .hero-gradient {
+  background: radial-gradient(ellipse at 20% 15%,#d9e9ff,transparent 54%),
+              radial-gradient(ellipse at 85% 24%,#ebedff,transparent 56%),
+              linear-gradient(#f7fbff,#fff);
+}
+[data-theme="light"] .hero-dots { filter: none; opacity: .45; }
+[data-theme="light"] .hero-network text[y="48"] { fill: #21477e; }
+[data-theme="light"] .hero-network g[mask] { stroke: #a5bde0; opacity: .55; }
+[data-theme="light"] .hero-network .network-signals > g { fill: #3168d9; }
+[data-theme="light"] .capability-card {
+  color: #244979;
+  background: linear-gradient(150deg,#fff,#f2f6ff);
+  box-shadow: 0 8px 28px #243e6810;
+}
+[data-theme="light"] .capability-icon { color: var(--purple); background: #e7efff; border-color: #c3d7fa; }
+
+/* Preserve white captions on photographs. */
+[data-theme="light"] :is(.advantages-frame,.advantages-list li,.advantages-label,.process-frame,.process-card,.project-showcase,.project-row) {
+  border-color: var(--brand-line);
+}
+[data-theme="light"] :is(.advantages-intro > p,.advantages-list li,.advantages-credit,.advantages-label,.advantages-closing > span,
+.process-typed,.process-phase,.process-card-content > div > p,.project-brief,.project-status,.project-row p) {
+  color: var(--brand-muted);
+}
+[data-theme="light"] .advantages-contact-card { color: white; box-shadow: 0 14px 44px #14264226; }
+[data-theme="light"] .advantages-call { background: #142642; color: #fff; }
+[data-theme="light"] .advantages-call-arrow { color: #142642; background: #c4dafe; }
+[data-theme="light"] :is(.our-expertise,.our-process,.expertise-rule > span,.process-rule > span) {
+  background: var(--brand-surface);
+  color: var(--foreground);
+}
+[data-theme="light"] :is(.expertise-rule::before,.expertise-rule i,.process-rule::before,.process-rule i) { background: #cdd8e9; }
+[data-theme="light"] .process-rule > span { border-color: #cdd8e9; }
+[data-theme="light"] .expertise-active .expertise-number { color: #fff; }
+[data-theme="light"] .usecase-card {
+  background: radial-gradient(ellipse at 95% 10%,#c8ddff,transparent 62%),linear-gradient(135deg,#f8fbff,#e9effc);
+  color: var(--foreground);
+  border: 1px solid var(--brand-line);
+  box-shadow: 0 12px 36px #1e3d6a1c;
+}
+[data-theme="light"] .usecase-card-vision {
+  background: linear-gradient(#ffffffad,#e8f1fff5),url('/use-cases/card-landscape.png') center/cover;
+}
+[data-theme="light"] .usecase-wordmark { color: var(--foreground); }
+[data-theme="light"] .usecase-card-copy p { color: #344864; }
+[data-theme="light"] .usecase-tag { background: #c8ddff; color: #14356b; }
+[data-theme="light"] .process-card { background: white; box-shadow: 0 8px 30px #203c6712; }
+[data-theme="light"] .process-step-number { color: #16386814; }
+[data-theme="light"] :is(.project-kind,.project-heading a,.project-row summary:hover strong) { color: var(--purple); }
+[data-theme="light"] :is(.project-toggle,.project-heading a) { border-color: #b7c5da; }
+[data-theme="light"] :is(.project-row[open],.project-row summary:hover) .project-toggle { background: #142642; color: white; }
